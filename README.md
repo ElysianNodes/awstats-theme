@@ -1,4 +1,4 @@
-# elysiannodes AWStats Theme
+# ElysianNodes.uk AWStats Theme
 
 A flat, minimal dark theme for [AWStats](https://www.awstats.org/), elysiannodes branded.
 
