@@ -1,0 +1,199 @@
+/* ==========================================================================
+   elysiannodes - AWStats Theme (flat)
+   Flat, minimal dark theme for AWStats, elysiannodes branded.
+   Community release: free to use, not affiliated with or run by elysiannodes.
+
+   INSTALL
+   1. Put this file somewhere your web server serves, e.g. awstats_elysiannodes.css
+   2. Either set in awstats.conf:
+        StyleSheet="/awstatscss/awstats_elysiannodes.css"
+      or add to <head> of your page:
+        <link rel="stylesheet" href="awstats_elysiannodes.css">
+   3. (Recommended) Match graph colors in awstats.conf:
+        color_Background="0f0e17"
+        color_TableBGTitle="1a1830"
+        color_TableTitle="ffffff"
+        color_TableBG="15132a"
+        color_TableRowTitle="ffffff"
+        color_TableBGRowTitle="1a1830"
+        color_TableBorder="26234a"
+        color_text="d4d0ee"
+        color_textpercent="8c87b5"
+        color_titletext="ffffff"
+        color_weekend="1a1830"
+        color_link="9d7bff"
+        color_hover="3ee6d0"
+        color_u="9d7bff"
+        color_v="3ee6d0"
+        color_p="6c5ce7"
+        color_h="22b8cf"
+        color_k="a78bfa"
+        color_s="38d9a9"
+        color_e="ffb86b"
+        color_x="8c87b5"
+   ========================================================================== */
+
+:root {
+  --en-bg: #0f0e17;
+  --en-surface: #15132a;
+  --en-surface-2: #1a1830;
+  --en-border: #26234a;
+  --en-text: #d4d0ee;
+  --en-text-dim: #8c87b5;
+  --en-heading: #ffffff;
+  --en-accent: #9d7bff;
+  --en-accent-2: #3ee6d0;
+  --en-font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html { background: var(--en-bg); }
+
+body {
+  font: 13px/1.5 var(--en-font) !important;
+  background: var(--en-bg) !important;
+  color: var(--en-text) !important;
+  margin: 0 !important;
+  padding: 0 24px 40px !important;
+}
+
+/* ---------- Brand header ---------- */
+body::before {
+  content: "elysiannodes  /  web analytics";
+  display: block;
+  margin: 0 -24px 24px;
+  padding: 16px 24px;
+  font: 700 14px/1 var(--en-font);
+  letter-spacing: 0.04em;
+  color: var(--en-heading);
+  background: var(--en-surface-2);
+  border-bottom: 3px solid var(--en-accent);
+}
+
+/* ---------- Typography ---------- */
+a, td, th, b, .aws_formfield, .aws_button { font-family: var(--en-font) !important; }
+a { font-size: inherit !important; }
+a:link, a:visited { color: var(--en-accent) !important; text-decoration: none !important; }
+a:hover, a:active { color: var(--en-accent-2) !important; text-decoration: underline !important; }
+b { color: var(--en-heading); font-weight: 600; }
+hr { border: 0; height: 1px; background: var(--en-border); }
+.currentday { font-weight: 700 !important; color: var(--en-accent-2) !important; }
+
+/* ---------- Section blocks ---------- */
+.aws_border {
+  background: var(--en-surface) !important;
+  border: 0 !important;
+  border-radius: 0;
+  padding: 0 !important;
+  margin: 8px 0 !important;
+}
+
+.aws_title {
+  font: 700 12px/1 var(--en-font) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left !important;
+  color: var(--en-heading) !important;
+  background: var(--en-surface-2) !important;
+  border-left: 3px solid var(--en-accent);
+  padding: 12px 14px !important;
+  margin: 0 !important;
+}
+
+.aws_blank { background: transparent !important; color: var(--en-text-dim); padding: 4px !important; }
+.aws_data { background: var(--en-surface) !important; border: 0 !important; }
+.aws_bodyl { color: var(--en-text); }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; color: var(--en-text); }
+
+td, th {
+  font-size: 12px !important;
+  color: var(--en-text) !important;
+  border-color: var(--en-border) !important;
+  border-style: solid !important;
+  border-width: 0 0 1px 0 !important;
+  padding: 7px 10px !important;
+}
+
+th, th.aws {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--en-text-dim) !important;
+  background: var(--en-surface-2) !important;
+}
+
+td.aws, td.awsm { text-align: left !important; padding: 7px 10px !important; color: var(--en-text) !important; }
+td.awsm { border: 0 !important; }
+
+/* Override inline bgcolor attributes AWStats writes */
+td[bgcolor], th[bgcolor], tr[bgcolor], table[bgcolor] { background-color: transparent !important; }
+tr:hover > td.aws, tr:hover > td { background-color: var(--en-surface-2) !important; }
+td[bgcolor="#EAEAEA"], td[bgcolor="#eaeaea"] { background-color: var(--en-surface-2) !important; }
+td font, th font { color: var(--en-text-dim) !important; }
+
+/* ---------- Forms & buttons ---------- */
+.aws_formfield, select, input[type="text"] {
+  font: 12px var(--en-font) !important;
+  color: var(--en-text) !important;
+  background: var(--en-bg) !important;
+  border: 1px solid var(--en-border) !important;
+  border-radius: 0;
+  padding: 6px 10px !important;
+  outline: none;
+}
+select:focus, input[type="text"]:focus { border-color: var(--en-accent) !important; }
+
+.aws_button, input[type="submit"] {
+  font: 600 12px var(--en-font) !important;
+  color: var(--en-bg) !important;
+  background: var(--en-accent) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0;
+  padding: 7px 16px !important;
+  cursor: pointer;
+}
+.aws_button:hover, input[type="submit"]:hover { background: var(--en-accent-2) !important; }
+
+/* ---------- Tooltips ---------- */
+.CTooltip {
+  background: var(--en-surface-2) !important;
+  color: var(--en-heading) !important;
+  border: 1px solid var(--en-accent) !important;
+  border-radius: 0;
+  padding: 8px 10px !important;
+  font: 12px var(--en-font) !important;
+}
+
+/* ---------- Misc ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--en-border) transparent; }
+::selection { background: var(--en-accent); color: var(--en-bg); }
+
+/* ---------- Footer ---------- */
+body::after {
+  content: "elysiannodes theme  /  community edition";
+  display: block;
+  margin-top: 32px;
+  text-align: center;
+  font: 11px var(--en-font);
+  letter-spacing: 0.06em;
+  color: var(--en-text-dim);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  body { padding: 0 10px 28px !important; }
+  body::before { margin: 0 -10px 16px; padding: 14px 12px; font-size: 12px; }
+  td, th { padding: 5px 6px !important; font-size: 11px !important; }
+  .aws_border { overflow-x: auto; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  body::before, body::after { display: none; }
+  td, th, .aws_title, a { color: #000 !important; }
+}
